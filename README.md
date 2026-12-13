@@ -120,10 +120,6 @@ skills/motion-director/
 
 The agent only reads the chapters a job needs, so a typical video costs far less context than the whole folder.
 
-## Pairs well with
-
-- [antialgorithm](https://github.com/mankidev/antialgorithm) for the open creative choices (the idea, the style, the colour, the wording). The "with" demo above used both skills.
-
 ## License
 
 MIT
