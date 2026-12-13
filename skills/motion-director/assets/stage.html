@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FILM TITLE</title>
+<!--
+  STARTER STAGE for the motion-director skill.
+  1. Copy this file AND motion-kit.js into the project folder (keep them side by side).
+  2. Paste the approved Direction Card and Shot Plan into this comment - the code must match them.
+  3. Fill in tokens, scenes and update functions. Every value on screen is a pure function of time.
+  4. Preview: open the file in a browser (space = play/pause, ←/→ = one frame, g = safe-area guides).
+  5. Check:   node <skill>/scripts/render.mjs stills film.html
+     Render:  node <skill>/scripts/render.mjs video  film.html --out film.mp4
+
+  DIRECTION CARD
+    Purpose / format / length / fps :
+    Pace · mood                     :
+    One idea                        :
+    Palette (5 tokens, with roles)  :
+    Type (family, 3 sizes)          :
+    Motion language                 : enter … · exit … · move … · stagger … · overshoot …
+    Transition family (ONE)         :
+    Camera                          :
+    Sound                           :
+  SHOT PLAN
+    S1 0.0–0.0  HOOK   …
+    S2 0.0–0.0  …
+    S3 0.0–0.0  CLOSE  … (lands by …, holds ≥ 1.5s)
+-->
+<style>
+  /* Fonts: bundle the files with the project so every machine renders the same.
+     @font-face { font-family: "Brand"; src: url("fonts/Brand-Bold.woff2") format("woff2"); font-weight: 700; } */
+  :root {
+    /* 5 colour tokens, each with ONE job. Derive them from the brief - never keep these placeholders. */
+    --ground: #101010;      /* the field everything sits on */
+    --ground-2: #1c1c1c;    /* one tone step from the ground, for surfaces */
+    --text: #f5f5f5;        /* primary type */
+    --text-2: #a8a8a8;      /* secondary type (check contrast ≥ 4.5:1) */
+    --accent: #ffffff;      /* ONE accent, ≤ 10% of any frame */
+    --font: system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #stage { background: var(--ground); color: var(--text); font-family: var(--font); }
+  .scene { position: absolute; inset: 0; }
+  /* camera shots: everything the camera sees goes inside .world; titles/HUD stay outside it */
+  .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" id="s1">
+    <!-- shot 1 markup -->
+  </section>
+
+  <section class="scene" id="s2">
+    <!-- shot 2 markup. For a camera shot:
+    <div class="world" id="world" data-audit="world"> … </div> -->
+  </section>
+
+</div>
+
+<script src="motion-kit.js"></script>
+<script>
+const VIEW = { width: 1920, height: 1080 };   // 1080×1920 for 9:16 · 1080×1080 for 1:1 · 1080×1350 for 4:5
+const FPS = 30, DURATION = 6;
+
+// element refs and precomputed things (split text, camera paths) - filled in setup()
+let els = {};
+
+M.film({
+  width: VIEW.width, height: VIEW.height, fps: FPS, duration: DURATION,
+  stage: '#stage',
+
+  setup(ctx) {
+    // Runs once after fonts load. Split text here, build follow cameras here, measure layout here.
+    // els.words = M.split(M.$('#s1 .headline'), 'words');
+  },
+
+  scenes: [
+    // lt = seconds since this scene started. NEVER store state between calls: compute everything from lt.
+    { el: '#s1', start: 0, dur: 3, update(lt, ctx) {
+      // M.set(M.$('#s1 .headline'), { y: M.tween(lt, 0.2, 0.55, 60, 0), opacity: M.prog(lt, 0.2, 0.3) });
+    } },
+    { el: '#s2', start: 3, dur: 3, update(lt, ctx) {
+    } }
+  ],
+
+  update(t, ctx) {
+    // Optional: things that span scenes (the transition, a persistent background, grain).
+  }
+});
+</script>
+</body>
+</html>

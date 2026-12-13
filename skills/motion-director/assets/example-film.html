@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example film - Relay, 12s promo</title>
+<!--
+  WORKED EXAMPLE for the motion-director skill.
+  Study the STRUCTURE (tokens → shot plan → pure update functions → one camera → one transition family).
+  Do NOT reuse this palette, copy or layout for a real brief: derive those from the brief every time.
+
+  Direction card
+    Purpose   : product promo · 16:9 · 12s · 30fps
+    Pace/mood : medium · confident and plain-spoken
+    Idea      : a signal is handed from step to step and never dropped (the product is called Relay)
+    Palette   : derived from the idea - a signal-yellow baton on a flat blue field.
+                field #2238E8 · field-2 #3A50F2 · white #FFFFFF · ink #0B1026 · signal #FFD23F
+    Type      : one family, bold; sizes 196 / 56 / 34
+    Motion    : enter = M.ease.enter 0.55s · springs only where something LANDS · camera = follow
+    Transition: ONE family - the yellow takes the frame, left to right (used twice)
+  Shot plan
+    S1 0.0–3.1   HOOK   headline builds word by word, the bar draws, holds 1.1s
+    S2 3.1–8.7   PROOF  the signal travels through four steps; the camera follows it
+    S3 8.7–12.0  CLOSE  the yellow becomes the ground; wordmark lands by 10.1s and holds 1.9s
+-->
+<style>
+  :root {
+    --field: #2238E8;
+    --field-2: #3A50F2;
+    --white: #FFFFFF;
+    --ink: #0B1026;
+    --signal: #FFD23F;
+    --font: "Inter", "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #stage { background: var(--field); font-family: var(--font); color: var(--white); }
+  .scene { position: absolute; inset: 0; }
+
+  /* S1 - hook */
+  #s1 { background: var(--field); }
+  #s1 .headline { position: absolute; left: 160px; top: 300px; width: 1500px; font-size: 196px; line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
+  #s1 .headline .l { display: block; }
+  #s1 .bar { position: absolute; left: 168px; top: 756px; width: 560px; height: 28px; background: var(--signal); transform-origin: 0 50%; }
+
+  /* S2 - world + camera */
+  #s2 { background: var(--field); }
+  .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  #dots { width: 5600px; height: 1500px; top: -200px; left: -100px;
+    background-image: radial-gradient(circle, #3A50F2 5px, transparent 5.5px); background-size: 120px 120px; }
+  #world { width: 5600px; height: 1080px; }
+  #wires { position: absolute; left: 0; top: 0; overflow: visible; }
+  .anchor { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--field); border: 8px solid var(--white); }
+  .ripple { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 8px solid var(--signal); }
+  .stem { position: absolute; width: 8px; height: 70px; margin: -92px 0 0 -4px; background: var(--white); transform-origin: 50% 100%; }
+  .node { position: absolute; width: 520px; height: 200px; margin: -292px 0 0 -70px; border-radius: 28px; background: var(--field-2);
+    padding: 40px 44px; transform-origin: 70px 100%; }
+  .node .name { font-size: 56px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+  .node .note { font-size: 34px; margin-top: 12px; }
+  #pulse { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--signal); }
+  #progress { position: absolute; left: 110px; bottom: 86px; display: flex; gap: 14px; }
+  #progress i { display: block; width: 86px; height: 14px; background: var(--field-2); position: relative; overflow: hidden; }
+  #progress i b { position: absolute; inset: 0; background: var(--signal); transform-origin: 0 50%; }
+
+  /* S3 - close */
+  #s3 { background: var(--signal); color: var(--ink); }
+  #s3 .mark { position: absolute; left: 160px; top: 372px; display: flex; align-items: center; gap: 40px; }
+  #s3 .dot { width: 104px; height: 104px; border-radius: 50%; background: var(--field); }
+  #s3 .word { font-size: 196px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+  #s3 .line { position: absolute; left: 168px; top: 626px; font-size: 56px; font-weight: 500; letter-spacing: -0.01em; }
+
+  /* the transition: one yellow panel, driven by clip-path */
+  #wipe { position: absolute; inset: 0; background: var(--signal); z-index: 50; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" id="s1">
+    <h1 class="headline"><span class="l">Work that</span><span class="l">runs itself.</span></h1>
+    <div class="bar"></div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="layer" id="dots"></div>
+    <div class="layer" id="world" data-audit="world">
+      <svg id="wires" width="5600" height="1080"></svg>
+      <div id="pulse"></div>
+    </div>
+    <div id="progress"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="mark"><div class="dot"></div><div class="word">Relay</div></div>
+    <div class="line">Set it up once. It keeps going.</div>
+  </section>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="motion-kit.js"></script>
+<script>
+/* ── data ─────────────────────────────────────────────── */
+const VIEW = { width: 1920, height: 1080 };
+const NODES = [
+  { x: 760,  y: 700, name: 'Trigger', note: 'A new order arrives' },
+  { x: 2060, y: 560, name: 'Enrich',  note: 'Look up the customer' },
+  { x: 3360, y: 740, name: 'Decide',  note: 'Route it by priority' },
+  { x: 4660, y: 600, name: 'Deliver', note: 'Tell the right team' }
+];
+const TRAVEL = 0.95, REST = 0.38;          // seconds moving between steps / resting on a step
+const S2 = { start: 3.1, dur: 5.6 };
+const FIRST_ARRIVE = 0.45;                 // local time in S2 when step 1 lights up
+const CUT1 = 3.1, CUT2 = 8.7;
+
+/* The subject's position is a PURE function of time. The camera is built from it. */
+function pulseAt(lt) {
+  let t = lt - FIRST_ARRIVE - REST;
+  if (t <= 0) return { x: NODES[0].x, y: NODES[0].y, seg: 0, p: 0 };
+  for (let i = 0; i < NODES.length - 1; i++) {
+    if (t < TRAVEL) {
+      const p = M.ease.move(t / TRAVEL), a = NODES[i], b = NODES[i + 1];
+      return { x: M.lerp(a.x, b.x, p), y: M.lerp(a.y, b.y, p), seg: i, p };
+    }
+    t -= TRAVEL;
+    if (t < REST) return { x: NODES[i + 1].x, y: NODES[i + 1].y, seg: i + 1, p: 0 };
+    t -= REST;
+  }
+  const last = NODES[NODES.length - 1];
+  return { x: last.x, y: last.y, seg: NODES.length - 1, p: 0 };
+}
+const arriveTime = (i) => FIRST_ARRIVE + (i === 0 ? 0 : REST + i * TRAVEL + (i - 1) * REST);
+
+/* ── element refs, filled in setup() ───────────────────── */
+let words, cam, bars;
+const nodeEls = [], wireEls = [], anchorEls = [], rippleEls = [], stemEls = [];
+const el = (id) => document.getElementById(id);
+
+M.film({
+  width: VIEW.width, height: VIEW.height, fps: 30, duration: 12,
+  stage: '#stage',
+
+  setup() {
+    // line breaks are decided by hand (never leave one orphan word on a line), then each line is split
+    words = M.$$('#s1 .headline .l').flatMap((line) => M.split(line, 'words'));
+    bars = M.$$('#progress b');
+
+    const world = el('world'), wires = el('wires');
+    NODES.forEach((n, i) => {
+      if (i < NODES.length - 1) {
+        const b = NODES[i + 1];
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', n.x); line.setAttribute('y1', n.y);
+        line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+        line.setAttribute('stroke', '#FFFFFF'); line.setAttribute('stroke-width', 8); line.setAttribute('stroke-linecap', 'round');
+        const len = Math.hypot(b.x - n.x, b.y - n.y);
+        line.setAttribute('stroke-dasharray', len);
+        line.dataset.len = len;
+        wires.appendChild(line);
+        wireEls.push(line);
+      }
+      const mk = (cls) => {
+        const d = document.createElement('div');
+        d.className = cls; d.style.left = n.x + 'px'; d.style.top = n.y + 'px';
+        world.insertBefore(d, el('pulse'));
+        return d;
+      };
+      stemEls.push(mk('stem'));
+      rippleEls.push(mk('ripple'));
+      anchorEls.push(mk('anchor'));
+      const card = mk('node');
+      card.innerHTML = '<div class="name">' + n.name + '</div><div class="note">' + n.note + '</div>';
+      nodeEls.push(card);
+    });
+
+    // FOLLOW CAMERA: simulated once here, sampled every frame in update().
+    cam = M.camera.follow((t) => pulseAt(t), {
+      fps: 30, duration: S2.dur, view: VIEW,
+      smoothTime: 0.4, lookAhead: 0.18, maxLead: 220,
+      zoom: 1.3, speedZoom: 0.1, speedRef: 1600,
+      offset: { x: -150, y: 150 },          // subject sits left of centre and low: the card above it needs the room
+      bounds: { x: 0, y: 0, w: 5600, h: 1080 }
+    });
+  },
+
+  scenes: [
+    { el: '#s1', start: 0, dur: CUT1, update(lt) {
+      words.forEach((w, i) => {
+        const at = 0.25 + M.stagger(i, 0.11);
+        M.set(w, { y: M.tween(lt, at, 0.55, 70, 0), opacity: M.prog(lt, at, 0.3) });
+      });
+      // the bar draws on, rests, then becomes the transition (see update() below) - hide it once the panel takes over
+      M.set(M.$('#s1 .bar'), { scaleX: M.tween(lt, 1.0, 0.6, 0, 1, M.ease.snap), opacity: lt < CUT1 - 0.34 ? 1 : 0 });
+    } },
+
+    { el: '#s2', start: S2.start, dur: S2.dur, update(lt) {
+      // one camera, one intent: follow the signal. A slow push across the shot adds direction.
+      const push = { zoom: M.tween(lt, 0, S2.dur, 0.96, 1.03, M.ease.inOutQuad) };
+      const shot = M.camera.add(cam(lt), push);
+      M.camera.apply(el('world'), shot, VIEW);
+      M.camera.apply(el('dots'), M.camera.layer(shot, 0.45, { x: 960, y: 540 }), VIEW);   // parallax background
+
+      const p = pulseAt(lt);
+      el('pulse').style.left = p.x + 'px';
+      el('pulse').style.top = p.y + 'px';
+      M.set(el('pulse'), { scale: 1 + 0.3 * M.envelope(lt - arriveTime(p.seg), 0, 0.1, 0.36, 0.26), opacity: M.prog(lt, 0.25, 0.3) });
+
+      nodeEls.forEach((n, i) => {
+        const since = lt - arriveTime(i);
+        const lit = M.spring(since, M.springs.snappy);                       // 0 → 1 when the signal lands
+        const on = M.clamp(lit);
+        const intro = M.prog(lt, 0.1 + i * 0.07, 0.5, M.ease.enter);
+        // primary: the card lifts and turns white. secondary: stem grows, ripple expands, the note follows a beat later.
+        M.set(n, { y: (1 - intro) * 40 - 14 * lit, scale: 0.94 + 0.06 * lit, opacity: intro });
+        n.style.background = M.mix('#3A50F2', '#FFFFFF', on);
+        n.style.color = M.mix('#FFFFFF', '#0B1026', on);
+        n.querySelector('.note').style.opacity = 0.55 + 0.45 * M.prog(since, 0.1, 0.3);
+        M.set(stemEls[i], { scaleY: 0.35 + 0.65 * on, opacity: intro });
+        M.set(anchorEls[i], { opacity: intro });
+        anchorEls[i].style.background = M.mix('#2238E8', '#FFD23F', on);
+        const rp = M.prog(since, 0, 0.6, M.ease.outCubic);
+        M.set(rippleEls[i], { scale: 1 + 2.2 * rp, opacity: since > 0 ? 1 - rp : 0 });
+        M.set(bars[i], { scaleX: M.prog(since, 0, 0.35, M.ease.snap) });
+      });
+      wireEls.forEach((w, i) => {
+        const drawn = p.seg > i ? 1 : p.seg === i ? p.p : 0;
+        w.setAttribute('stroke-dashoffset', w.dataset.len * (1 - drawn));
+      });
+      M.set(el('progress'), { opacity: M.prog(lt, 0.3, 0.4) });
+    } },
+
+    { el: '#s3', start: CUT2, dur: 12 - CUT2, update(lt) {
+      M.set(M.$('#s3 .dot'), { scale: M.spring(lt - 0.2, M.springs.punchy) });
+      M.set(M.$('#s3 .word'), { x: M.tween(lt, 0.28, 0.6, -60, 0), opacity: M.prog(lt, 0.28, 0.3) });
+      M.set(M.$('#s3 .line'), { y: M.tween(lt, 0.7, 0.55, 28, 0), opacity: M.prog(lt, 0.7, 0.35) });
+      // everything has landed by lt = 1.4 → the end card holds 1.9s
+    } }
+  ],
+
+  update(t) {
+    /* ONE transition family: the yellow takes the frame, left → right.
+       Cut 1: the bar under the headline grows into a full-frame panel, then slides off to reveal S2.
+       Cut 2: the panel sweeps in from the left and STAYS - it is S3's background, so there is no uncover. */
+    const wipe = el('wipe');
+    const W = VIEW.width, H = VIEW.height;
+    let inset = null;                                             // [top, right, bottom, left] in px
+    if (t >= CUT1 - 0.34 && t < CUT1 + 0.36) {
+      const a = M.prog(t, CUT1 - 0.34, 0.34, M.ease.inOutCubic);  // bar rect → full frame
+      const b = M.prog(t, CUT1, 0.36, M.ease.outQuart);           // leave to the right
+      inset = [M.lerp(756, 0, a), M.lerp(W - 728, 0, a), M.lerp(H - 784, 0, a), M.lerp(168, 0, a) + W * b];
+    } else if (t >= CUT2 - 0.36 && t < CUT2) {
+      const a = M.prog(t, CUT2 - 0.36, 0.36, M.ease.inOutCubic);
+      inset = [0, W * (1 - a), 0, 0];
+    }
+    wipe.style.visibility = inset ? 'visible' : 'hidden';
+    if (inset) wipe.style.clipPath = 'inset(' + inset.map((v) => v.toFixed(1) + 'px').join(' ') + ')';
+  }
+});
+</script>
+</body>
+</html>

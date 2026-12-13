@@ -1,0 +1,25 @@
+{
+  "name": "motion-director",
+  "description": "Motion Director: a motion graphics skill that turns one sentence into a directed, rendered and self-reviewed MP4.",
+  "owner": {
+    "name": "LEVYJOHAN",
+    "url": "https://github.com/LEVYJOHAN"
+  },
+  "plugins": [
+    {
+      "name": "motion-director",
+      "source": "./",
+      "description": "Motion graphics director for AI agents: one sentence in, a directed, rendered and self-reviewed MP4 out.",
+      "version": "1.0.0",
+      "category": "design",
+      "tags": [
+        "motion-graphics",
+        "animation",
+        "video",
+        "explainer",
+        "promo",
+        "kinetic-typography"
+      ]
+    }
+  ]
+}

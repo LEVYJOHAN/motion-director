@@ -1,0 +1,13 @@
+{
+  "name": "motion-director",
+  "version": "1.0.0",
+  "description": "Motion graphics director for AI agents: turns one sentence into a planned, animated, rendered and self-reviewed MP4. Promos, reels, explainers, logo stings, kinetic typography, animated charts and web animation. Bundled render, audio and audit scripts; no npm install.",
+  "author": {
+    "name": "LEVYJOHAN",
+    "url": "https://github.com/LEVYJOHAN"
+  },
+  "homepage": "https://github.com/LEVYJOHAN/motion-director",
+  "repository": "https://github.com/LEVYJOHAN/motion-director",
+  "license": "MIT",
+  "keywords": ["motion-graphics", "animation", "video", "mp4", "explainer-video", "promo-video", "kinetic-typography", "logo-animation", "remotion", "ffmpeg", "agent-skills"]
+}
