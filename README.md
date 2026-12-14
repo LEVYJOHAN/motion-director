@@ -1,16 +1,22 @@
 <p align="center">
-  <img src=".claude-plugin/icon.png" width="128" height="128" alt="Motion Director icon">
+  <img src=".claude-plugin/icon.png" width="128" height="128" alt="Motion Director, AI motion graphics skill icon">
 </p>
 
-# Motion Director
+# Motion Director: AI motion graphics skill for Claude Code
 
-**A motion graphics skill for Claude Code and other AI agents.** Describe a video in one sentence. The agent directs it, builds it, renders it to MP4 and checks its own frames before it hands the file over.
+**Make motion graphics videos with Claude Code, Codex, Cursor and other AI coding agents.** Describe a video in one sentence. The agent directs it, builds it, renders it to MP4 and checks its own frames before it hands the file over. Free, open source, renders on your own machine, no API keys.
 
 Promo and launch videos, Instagram Reels, TikTok and YouTube Shorts, explainers, product demos, logo animations, title sequences, kinetic typography, lower thirds, animated charts, looping backgrounds and animated website sections (hero intros, scroll, hover and page transitions).
 
-![The same 10 second prompt made without the skill (top) and with it (bottom)](demo/comparison.gif)
+**Without the skill**
 
-Same prompt, same model (Claude Haiku 5.5), one run each. The prompt asked for a 10 second teaser for this tool, "dynamic, with rich, layered visuals". Without the skill: gold on black, floating glass cubes, numbered cards and tiny monospace labels, the stock look of generated motion. With it: one idea (the typed sentence becomes the scene), a palette taken from that idea, and type sized for video. Full videos: [without](demo/without-skill.mp4) and [with](demo/with-skill.mp4).
+![AI motion graphics made by Claude Haiku without the skill: neon panels, tiny labels, busy particle field](demo/without-skill.gif)
+
+**With Motion Director**
+
+![AI motion graphics made by Claude Haiku with the Motion Director skill: big kinetic type, a camera moving through layered 3D planes, one amber accent](demo/with-skill.gif)
+
+Same prompt, same model (Claude Haiku 5.5): a 10 second teaser for this tool, "fast paced and dynamic, constant motion, quick cuts, a camera that travels through layered, multi-dimensional 3D space". Two runs each, the better run of each shown. Without the skill: a busy field of floating cards, particles and small labels, the stock look of generated motion. With it: every step gets its own 3D composition (a timeline floor, a wave of keyframes, a tunnel of frames, a grid of checks), one accent colour, and type big enough to read at speed. The skill run got one hand fix after it finished: a larger end card and closing line. Full videos: [without](demo/without-skill.mp4) and [with](demo/with-skill.mp4).
 
 ## Why generated motion usually looks cheap
 
@@ -119,6 +125,29 @@ skills/motion-director/
 ```
 
 The agent only reads the chapters a job needs, so a typical video costs far less context than the whole folder.
+
+## FAQ
+
+**How do I make motion graphics with Claude Code?**
+Install the skill, then ask for a video in plain words, for example "make a 10 second launch video for my app". Claude Code picks the skill up on its own, plans the piece, writes it as HTML and renders it to MP4 with the bundled scripts.
+
+**Is this text to video?**
+Yes, but not a diffusion model. The video is written as code (HTML, CSS, canvas or WebGL, or Remotion) and rendered frame by frame, so text stays sharp, timing is exact and every change is an edit, not a reroll.
+
+**Do I need After Effects?**
+No. Everything renders with Chrome and ffmpeg. If you do want to build it in After Effects, Blender, Rive or Lottie, the skill can write a full spec for that instead.
+
+**Does it work with Codex, Cursor, Gemini CLI or other agents?**
+Yes. Install it with `npx skills add LEVYJOHAN/motion-director`, or point any agent at `SKILL.md`. The scripts are plain Node.js.
+
+**Which model do I need?**
+Any capable model. The demo was made with Claude Haiku 5.5, the smallest current Claude model.
+
+**How is this different from the Remotion skill?**
+Remotion is one way to build. Motion Director covers the direction around the build: the idea, the shot plan, pacing, easing, colour, type sizes for video and a review loop. It can build with Remotion when your project uses it.
+
+**Is it free?**
+Yes. MIT licensed, and nothing calls a paid service.
 
 ## License
 
